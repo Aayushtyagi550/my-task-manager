@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskflow | Premium Task Management</title>
+    <meta name="description" content="Elevate your productivity with Taskflow, the modern task manager with a premium glassmorphic interface.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Decor -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <header>
+            <div class="logo">
+                <i data-lucide="check-circle" class="logo-icon"></i>
+                <h1>Taskflow</h1>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Total</span>
+                    <span id="total-tasks" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pending</span>
+                    <span id="pending-tasks" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Success</span>
+                    <span id="completion-rate" class="stat-value">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="task-controls">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <i data-lucide="plus" class="input-icon"></i>
+                        <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off">
+                    </div>
+                    <select id="priority-input">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button id="add-task-btn">Add Task</button>
+                </div>
+
+                <div class="filter-group">
+                    <div class="search-wrapper">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="search-input" placeholder="Search tasks...">
+                    </div>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <button id="clear-completed" class="secondary-btn">Clear Done</button>
+                </div>
+            </section>
+
+            <section class="task-list-container">
+                <ul id="task-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+                <div id="empty-state" class="empty-state hidden">
+                    <i data-lucide="clipboard-list" class="empty-icon"></i>
+                    <p>No tasks found. Time to relax!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Taskflow. Designed for Excellence.</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
